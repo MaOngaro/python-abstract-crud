@@ -9,12 +9,17 @@ def menu():
     print("5 - Sair")
     print()
 
-opcao = 1
+opcao = None
 
-while opcao != 0:
+while opcao != 5:
 
     menu()
-    opcao = int(input("Escolha uma opção: "))
+
+    try:
+        opcao = int(input("Escolha uma opção: "))
+    except ValueError:
+        print("Digite um número válido.")
+        continue
 
     match opcao:
         case 1:
@@ -25,8 +30,8 @@ while opcao != 0:
         case 2:
             codigo = input("Digite o código: ")
             nome = input("Digite o nome: ")
-            quantidade = input("Digite o quantidade: ")
-            valor = input("Digite o valor: ")
+            quantidade = int(input("Digite o quantidade: "))
+            valor = float(input("Digite o valor: "))
 
             produto = Produtos(codigo, nome, quantidade, valor)
             produto.inserir()
@@ -47,3 +52,9 @@ while opcao != 0:
             selecionado = int(input("Qual item deseja excluir? "))
 
             Produtos.excluir(selecionado)
+
+        case 5:
+            print("Saindo...")
+
+        case _:
+            print("Opção inválida.")
