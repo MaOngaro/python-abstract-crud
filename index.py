@@ -32,7 +32,7 @@ while opcao != 0:
             produto.inserir()
 
         case 3:
-            Produtos.listarTodos()
+            Produtos.listar_todos()
             selecionado = int(input("Qual item deseja alterar? "))
             item = Produtos.consultar(selecionado)
 
@@ -43,7 +43,7 @@ while opcao != 0:
             produto.alterar(selecionado)
 
         case 4:
-            Produtos.listarTodos()
+            Produtos.listar_todos()
             selecionado = int(input("Qual item deseja excluir? "))
 
             Produtos.excluir(selecionado)

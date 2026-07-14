@@ -2,7 +2,9 @@ from classes.AbstractCrud import AbstractCrud
 
 class Produtos(AbstractCrud):
 
-    arquivo = 'db/produtos.json'
+    @property
+    def arquivo(self):
+        return 'db/produtos.json'
 
     def __init__ (self, codigo, nome, quantidade = 0, preco = 0):
         self.codigo = codigo
@@ -12,9 +14,9 @@ class Produtos(AbstractCrud):
 
     def inserir(self):
         lista = self.consultar()
-        produtoDuplicado = filter(lambda p: p['codigo'] == self.codigo, lista)
+        produto_duplicado = filter(lambda p: p['codigo'] == self.codigo, lista)
 
-        if len(list(produtoDuplicado)):
+        if len(list(produto_duplicado)):
             print()
             print('Já existe um produto com esse código')
         else:

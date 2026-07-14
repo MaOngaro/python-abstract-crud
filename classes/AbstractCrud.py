@@ -1,7 +1,12 @@
 import json
-from abc import ABC
+from abc import ABC, abstractmethod
 
 class AbstractCrud(ABC):
+
+    @property
+    @abstractmethod
+    def arquivo(self):
+        pass
 
     def details(self):
         return self.__dict__
@@ -9,15 +14,16 @@ class AbstractCrud(ABC):
     def inserir(self):
         lista = self.consultar()
         lista.append(self.details())
-        self.__gravarArquivo(lista)
+        self.__gravar_arquivo(lista)
 
     def alterar(self, item):
         lista = self.consultar()
         lista[item] = self.details()
-        self.__gravarArquivo(lista)
+        self.__gravar_arquivo(lista)
 
-    def __gravarArquivo(self, lista):
-        with open(self.arquivo, 'w', encoding='utf-8') as file:
+    @classmethod
+    def __gravar_arquivo(cls, lista):
+        with open(cls.arquivo, 'w', encoding='utf-8') as file:
             json.dump(lista, file, indent=4, ensure_ascii=False)
 
         print('Operação realizada com sucesso')
@@ -32,7 +38,7 @@ class AbstractCrud(ABC):
         print('Operação realizada com sucesso')
 
     @classmethod
-    def listarTodos(cls):
+    def listar_todos(cls):
 
         lista = cls.consultar()
         for i, p in enumerate(lista):
@@ -46,5 +52,6 @@ class AbstractCrud(ABC):
 
             return lista[item] if isinstance(item, int) else lista
 
-        except Exception:
-            return []
+        except FileNotFoundError as erro:
+            print("Atenção: O arquivo não vou localizado.")
+            print(f"Detalhes técnicos: {erro}")
