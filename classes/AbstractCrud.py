@@ -3,9 +3,9 @@ from abc import ABC, abstractmethod
 
 class AbstractCrud(ABC):
 
-    @property
+    @classmethod
     @abstractmethod
-    def arquivo(self):
+    def arquivo(cls):
         pass
 
     def details(self):
@@ -23,7 +23,7 @@ class AbstractCrud(ABC):
 
     @classmethod
     def __gravar_arquivo(cls, lista):
-        with open(cls.arquivo, 'w', encoding='utf-8') as file:
+        with open(cls.arquivo(), 'w', encoding='utf-8') as file:
             json.dump(lista, file, indent=4, ensure_ascii=False)
 
         print('Operação realizada com sucesso')
@@ -32,10 +32,7 @@ class AbstractCrud(ABC):
     def excluir(cls, item):
         lista = cls.consultar()
         del lista[item]
-        with open(cls.arquivo, 'w', encoding='utf-8') as file:
-            json.dump(lista, file, indent=4, ensure_ascii=False)
-
-        print('Operação realizada com sucesso')
+        cls.__gravar_arquivo(lista)
 
     @classmethod
     def listar_todos(cls):
@@ -47,7 +44,7 @@ class AbstractCrud(ABC):
     @classmethod
     def consultar(cls, item = None):
         try:
-            with open(cls.arquivo) as file:
+            with open(cls.arquivo()) as file:
                 lista = json.load(file)
 
             return lista[item] if isinstance(item, int) else lista
@@ -55,3 +52,4 @@ class AbstractCrud(ABC):
         except FileNotFoundError as erro:
             print("Atenção: O arquivo não vou localizado.")
             print(f"Detalhes técnicos: {erro}")
+            return[]

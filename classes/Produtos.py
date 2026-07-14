@@ -2,8 +2,8 @@ from classes.AbstractCrud import AbstractCrud
 
 class Produtos(AbstractCrud):
 
-    @property
-    def arquivo(self):
+    @classmethod
+    def arquivo(cls):
         return 'db/produtos.json'
 
     def __init__ (self, codigo, nome, quantidade = 0, preco = 0):
