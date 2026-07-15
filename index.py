@@ -30,7 +30,7 @@ while opcao != 5:
         case 2:
             codigo = input("Digite o código: ")
             nome = input("Digite o nome: ")
-            quantidade = int(input("Digite o quantidade: "))
+            quantidade = int(input("Digite a quantidade: "))
             valor = float(input("Digite o valor: "))
 
             produto = Produtos(codigo, nome, quantidade, valor)
