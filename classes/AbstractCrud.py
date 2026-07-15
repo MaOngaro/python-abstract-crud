@@ -1,4 +1,5 @@
 import json
+import os
 from abc import ABC, abstractmethod
 
 class AbstractCrud(ABC):
@@ -23,6 +24,7 @@ class AbstractCrud(ABC):
 
     @classmethod
     def __gravar_arquivo(cls, lista):
+        os.makedirs(os.path.dirname(cls.arquivo()), exist_ok=True)
         with open(cls.arquivo(), 'w', encoding='utf-8') as file:
             json.dump(lista, file, indent=4, ensure_ascii=False)
 
@@ -43,6 +45,11 @@ class AbstractCrud(ABC):
     def listar_todos(cls):
 
         lista = cls.consultar()
+
+        if not lista:
+            print("Nenhum produto cadastrado ainda.")
+            return
+
         for i, p in enumerate(lista):
             print(f"{i} - {p}")
 
@@ -54,9 +61,7 @@ class AbstractCrud(ABC):
 
             return lista[item] if isinstance(item, int) else lista
 
-        except FileNotFoundError as erro:
-            print("Atenção: O arquivo não foi localizado.")
-            print(f"Detalhes técnicos: {erro}")
+        except FileNotFoundError:
             return[]
         
         except IndexError:
