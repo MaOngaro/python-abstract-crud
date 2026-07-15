@@ -42,7 +42,7 @@ while opcao != 5:
             item = Produtos.consultar(selecionado)
 
             quantidade = int(input("Qual a nova quantidade? "))
-            valor = int(input("Qual o novo valor? "))
+            valor = float(input("Qual o novo valor? "))
 
             produto = Produtos(item['codigo'], item['nome'], quantidade, valor)
             produto.alterar(selecionado)

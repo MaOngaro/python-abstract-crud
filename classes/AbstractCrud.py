@@ -31,7 +31,12 @@ class AbstractCrud(ABC):
     @classmethod
     def excluir(cls, item):
         lista = cls.consultar()
-        del lista[item]
+        try:
+            del lista[item]
+        except IndexError:
+            print("Item não encontrado.")
+            return
+
         cls.__gravar_arquivo(lista)
 
     @classmethod
