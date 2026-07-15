@@ -55,6 +55,10 @@ class AbstractCrud(ABC):
             return lista[item] if isinstance(item, int) else lista
 
         except FileNotFoundError as erro:
-            print("Atenção: O arquivo não vou localizado.")
+            print("Atenção: O arquivo não foi localizado.")
             print(f"Detalhes técnicos: {erro}")
             return[]
+        
+        except IndexError:
+            print("Item não encontrado.")
+            return None

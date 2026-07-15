@@ -41,6 +41,9 @@ while opcao != 5:
             selecionado = int(input("Qual item deseja alterar? "))
             item = Produtos.consultar(selecionado)
 
+            if item is None:
+                continue
+
             quantidade = int(input("Qual a nova quantidade? "))
             valor = float(input("Qual o novo valor? "))
 
